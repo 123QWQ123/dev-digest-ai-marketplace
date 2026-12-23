@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLAUDE_CODE_VERSION: 2.1.357
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Script tests
+        run: npm test
+      - name: Repository rules
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run validate -- ${BASE_SHA:+--base "$BASE_SHA"}
+      - name: Install Claude Code
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Marketplace and plugin manifests
+        run: |
+          claude plugin validate .
+          for plugin in plugins/*/; do
+            [ -d "$plugin" ] || continue
+            claude plugin validate "$plugin" --strict
+          done

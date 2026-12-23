@@ -1,0 +1,7 @@
+# Catalog rules, CI and releases
+*                                   @123QWQ123
+# One line per plugin, so ownership can move to a domain team
+/plugins/engineering-paved-path/    @123QWQ123
+/plugins/research-tools/            @123QWQ123
+/plugins/architecture-review/       @123QWQ123
+/plugins/sdd-engineering/           @123QWQ123
