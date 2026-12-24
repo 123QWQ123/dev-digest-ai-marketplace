@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "engineering-paved-path",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared engineering skills for TypeScript teams: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security, UX states and diagrams.",
   "author": {
     "name": "123QWQ123"
