@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Paid: runs a plugin's evals with pinned models and a cost ceiling.
-// Usage: evals.mjs <plugin> [--runs N] [--case glob] [--max-cost-usd N] [--out dir]
+// Usage: evals.mjs <plugin> [--runs N] [--case glob] [--max-cost-usd N] [--out dir] [--keep-temp]
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -16,6 +16,7 @@ const { values, positionals } = parseArgs({
     case: { type: 'string' },
     'max-cost-usd': { type: 'string', default: '1' },
     out: { type: 'string' },
+    'keep-temp': { type: 'boolean', default: false },
   },
 });
 const [plugin] = positionals;
@@ -33,6 +34,7 @@ const args = [
   '--max-cost-usd', values['max-cost-usd'],
 ];
 if (values.case) args.push('--case', values.case);
+if (values['keep-temp']) args.push('--keep-temp'); // keeps trace.jsonl, which scripts/cost-report.mjs reads
 if (values.out) args.push('--output-dir', resolve(values.out));
 args.push('--allow-tools', 'Write', 'Edit', 'Bash');
 process.exitCode = spawnSync('claude', args, { stdio: ['ignore', 'inherit', 'inherit'] }).status ?? 1;
