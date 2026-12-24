@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development workflow: spec, plan, implementation, review gate, verification and retrospective.",
+  "author": {
+    "name": "123QWQ123"
+  },
+  "homepage": "https://github.com/123QWQ123/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/123QWQ123/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "sdd",
+    "spec",
+    "planning",
+    "workflow",
+    "agents"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.110"
+  },
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

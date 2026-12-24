@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript teams: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security, UX states and diagrams.",
+  "author": {
+    "name": "123QWQ123"
+  },
+  "homepage": "https://github.com/123QWQ123/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/123QWQ123/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "react",
+    "fastify",
+    "testing",
+    "architecture"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.110"
+  }
+}

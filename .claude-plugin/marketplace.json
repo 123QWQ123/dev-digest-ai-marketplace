@@ -2,6 +2,33 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "dev-digest-ai-marketplace",
   "description": "Reusable Claude Code plugins for spec-driven engineering workflows",
-  "owner": { "name": "123QWQ123" },
-  "plugins": []
+  "owner": {
+    "name": "123QWQ123"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript teams: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security, UX states and diagrams.",
+      "category": "development"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "A read-only researcher agent that answers questions about a repository or external documentation with evidence.",
+      "category": "development"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "A read-only architecture reviewer agent that checks a change against the rules the repository documents.",
+      "category": "development"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development workflow: spec, plan, implementation, review gate, verification and retrospective.",
+      "category": "development"
+    }
+  ]
 }

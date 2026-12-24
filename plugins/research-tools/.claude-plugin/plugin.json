@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent that answers questions about a repository or external documentation with evidence.",
+  "author": {
+    "name": "123QWQ123"
+  },
+  "homepage": "https://github.com/123QWQ123/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/123QWQ123/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "agent",
+    "read-only"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.110"
+  }
+}
