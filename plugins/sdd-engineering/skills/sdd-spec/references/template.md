@@ -19,6 +19,12 @@ Sections marked *optional* are dropped when they add nothing.
 - **AC-1** (verify: test) WHEN <trigger>, the <observable part> shall <response>.
 - **AC-2** (verify: inspection) The <part> shall <response>.
 
+## Requirement coverage
+| Mandatory requirement | Criteria |
+|---|---|
+| <requirement from the request, a design or an answer> | AC-1, AC-2 |
+| <requirement without a criterion yet> | none: <question that blocks it> |
+
 ## Edge cases
 - <case> → <expected behaviour, or "covered by AC-n">
 

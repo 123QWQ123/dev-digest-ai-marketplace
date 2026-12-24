@@ -21,8 +21,11 @@ Answer every line yes or no, with the place.
 11. Every source of untrusted text is listed.
 12. Every criterion has a verification method.
 
+13. Every mandatory requirement of the request, the designs and the answers has a row in `## Requirement coverage`, and every row
+    names at least one criterion (needed for `approved`).
+
 ## C. Traceability
 
-13. AC-IDs are unique and were not renumbered.
-14. `Supersedes:` is filled in when an older decision changes.
-15. Every verified fact has evidence that was seen, not remembered.
+14. AC-IDs are unique and were not renumbered.
+15. `Supersedes:` is filled in when an older decision changes.
+16. Every verified fact has evidence that was seen, not remembered.
