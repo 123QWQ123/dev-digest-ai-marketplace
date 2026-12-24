@@ -3,9 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-  release:
-    types: [published] # a new tag changes the release status in the catalog
-  workflow_dispatch:
+  workflow_dispatch: # the release script starts it: a new tag changes the release status in the catalog
 
 permissions:
   contents: read

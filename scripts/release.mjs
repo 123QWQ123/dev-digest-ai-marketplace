@@ -72,6 +72,7 @@ function main() {
   const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
   run('claude', ['plugin', 'tag', r.dir, '--push']);
   run('gh', ['release', 'create', r.tag, '--verify-tag', '--title', `${plugin} ${r.version}`, '--notes', r.notes]);
+  run('gh', ['workflow', 'run', 'pages.yml', '--ref', 'main']); // Pages deploys only from main, not from a tag
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
