@@ -36,6 +36,13 @@ gate, and the skills of `engineering-paved-path`.
 - Claude Code 2.1.110 or later and git.
 - A test command in the project. Without one the workflow still runs, but criteria that need a test end as "cannot verify".
 - Python 3 for `workflow-retro --deep`. It reads the session logs of Claude Code on your machine and sends nothing.
+- Read access to the plugin's own reference files. Claude Code asks for it, or denies it when no one can answer. To allow it for
+  the project, add this to `.claude/settings.json`; the rule works after the folder is trusted in an interactive session:
+
+  ```json
+  { "permissions": { "allow": ["Read(~/.claude/plugins/cache/dev-digest-ai-marketplace/**)"] } }
+  ```
+
 - `implementer` edits files and runs the project's check commands. No component pushes or opens a pull request.
 
 ## Installation
