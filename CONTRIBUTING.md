@@ -16,7 +16,7 @@ You need Node.js 22 or later, git and Claude Code. There are no npm dependencies
 npm test                                        # tests of the repository scripts
 npm run validate -- --base origin/main          # repository rules and version bumps
 claude plugin validate ./plugins/<name> --strict
-claude plugin validate .
+claude plugin validate . --strict
 ```
 
 6. Load the plugin from your working copy, together with its dependencies, and try it:
@@ -25,11 +25,15 @@ claude plugin validate .
 claude --plugin-dir ./plugins/<dependency> --plugin-dir ./plugins/<name>
 ```
 
-7. Run its evals. They call a model and cost money, so set a ceiling:
+7. Run its evals. They call a model and cost money. The script pins the model, runs each case once and stops at $1 unless you
+   say otherwise:
 
 ```bash
-claude plugin eval ./plugins/<name> --max-cost-usd 1
+npm run evals -- <name>
+npm run evals -- <name> --runs 3 --case '<case>' --max-cost-usd 0.5
 ```
+
+A case lists the plugins it loads in `plugins:`, so a case of a plugin with dependencies names them too.
 
 ## Pull request checklist
 

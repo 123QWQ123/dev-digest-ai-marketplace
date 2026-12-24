@@ -32,7 +32,7 @@ jobs:
         run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       - name: Marketplace and plugin manifests
         run: |
-          claude plugin validate .
+          claude plugin validate . --strict
           for plugin in plugins/*/; do
             [ -d "$plugin" ] || continue
             claude plugin validate "$plugin" --strict

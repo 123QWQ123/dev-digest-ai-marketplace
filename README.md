@@ -4,17 +4,27 @@ A Claude Code plugin marketplace for spec-driven engineering workflows. The plug
 [DevDigest](https://github.com/123QWQ123/dev-digest) harness and generalised, so they carry no paths or rules
 of that product.
 
-## Status
+## Plugins
 
-This is the repository skeleton. The catalog in `.claude-plugin/marketplace.json` is still empty; the plugins
-below arrive in the next pull requests.
-
-| Planned plugin | Purpose |
+| Plugin | What it gives you |
 |---|---|
-| `engineering-paved-path` | Shared engineering skills |
-| `research-tools` | Read-only `researcher` agent |
-| `architecture-review` | Read-only `architecture-reviewer` agent |
-| `sdd-engineering` | Spec, plan, implement, review, verify |
+| [`sdd-engineering`](plugins/sdd-engineering/README.md) | Spec, plan, implementation, review gate, verification, retrospective |
+| [`architecture-review`](plugins/architecture-review/README.md) | Read-only `architecture-reviewer` that follows the rules your repository documents |
+| [`research-tools`](plugins/research-tools/README.md) | Read-only `researcher` that answers with evidence |
+| [`engineering-paved-path`](plugins/engineering-paved-path/README.md) | 13 shared engineering skills |
+
+## Install
+
+Inside Claude Code 2.1.110 or later:
+
+```text
+/plugin marketplace add 123QWQ123/dev-digest-ai-marketplace
+/plugin install sdd-engineering@dev-digest-ai-marketplace
+/reload-plugins
+```
+
+`sdd-engineering` brings the other three plugins with it. Then ask:
+`Use sdd-engineering:spec-creator to write a spec for <feature>`.
 
 ```mermaid
 graph TD
@@ -30,10 +40,12 @@ graph TD
 |---|---|
 | `.claude-plugin/marketplace.json` | The catalog: plugin names and sources |
 | `plugins/<name>/` | One plugin per directory |
-| `scripts/` | Repository validator, release and stable-channel scripts |
+| `scripts/` | Validator, evals, cost report, release and stable-channel scripts |
 | [docs/PLUGIN-GUIDELINES.md](docs/PLUGIN-GUIDELINES.md) | Plugin structure, manifest and dependency rules |
 | [docs/SECURITY.md](docs/SECURITY.md) | What must not be shipped, review, unsafe releases |
 | [docs/RELEASES.md](docs/RELEASES.md) | Versions, tags, updates, release channels, rollback |
+| [docs/COST-BASELINE.md](docs/COST-BASELINE.md) | Cost of the spec and plan steps, before and after one optimisation |
+| `docs/evals/` | Eval results of every release |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to prepare a pull request |
 
 ## Support
