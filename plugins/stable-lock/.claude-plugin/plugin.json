@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "stable-lock",
+  "version": "1.0.0",
+  "description": "Installs the plugins of the stable channel and holds them at their verified versions",
+  "author": {
+    "name": "123QWQ123"
+  },
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "=1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "=1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "=1.0.0"
+    },
+    {
+      "name": "sdd-engineering",
+      "version": "=1.0.0"
+    }
+  ]
+}

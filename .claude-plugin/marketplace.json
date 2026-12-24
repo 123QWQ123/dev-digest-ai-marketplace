@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-stable",
+  "description": "Verified releases of dev-digest-ai-marketplace, pinned to exact commits",
+  "owner": {
+    "name": "123QWQ123"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript teams: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security, UX states and diagrams.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/123QWQ123/dev-digest-ai-marketplace.git",
+        "path": "plugins/engineering-paved-path",
+        "ref": "engineering-paved-path--v1.0.0",
+        "sha": "288b42c2d62472c3e56f602d11219c54b396796d"
+      }
+    },
+    {
+      "name": "research-tools",
+      "description": "A read-only researcher agent that answers questions about a repository or external documentation with evidence.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/123QWQ123/dev-digest-ai-marketplace.git",
+        "path": "plugins/research-tools",
+        "ref": "research-tools--v1.0.0",
+        "sha": "288b42c2d62472c3e56f602d11219c54b396796d"
+      }
+    },
+    {
+      "name": "architecture-review",
+      "description": "A read-only architecture reviewer agent that checks a change against the rules the repository documents.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/123QWQ123/dev-digest-ai-marketplace.git",
+        "path": "plugins/architecture-review",
+        "ref": "architecture-review--v1.0.0",
+        "sha": "288b42c2d62472c3e56f602d11219c54b396796d"
+      }
+    },
+    {
+      "name": "sdd-engineering",
+      "description": "Spec-driven development workflow: spec, plan, implementation, review gate, verification and retrospective.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/123QWQ123/dev-digest-ai-marketplace.git",
+        "path": "plugins/sdd-engineering",
+        "ref": "sdd-engineering--v1.0.0",
+        "sha": "288b42c2d62472c3e56f602d11219c54b396796d"
+      }
+    },
+    {
+      "name": "stable-lock",
+      "description": "Installs the plugins of the stable channel and holds them at their verified versions",
+      "source": "./plugins/stable-lock"
+    }
+  ]
+}
