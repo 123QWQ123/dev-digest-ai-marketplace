@@ -35,6 +35,11 @@ npm run evals -- <name> --runs 3 --case '<case>' --max-cost-usd 0.5
 
 A case lists the plugins it loads in `plugins:`, so a case of a plugin with dependencies names them too.
 
+## Work on the site
+
+`npm run site` builds the index and starts a local server. Interface texts live in `site/src/strings.ts`. The index is generated,
+so do not edit or commit it.
+
 ## Pull request checklist
 
 - [ ] The plugin serves one complete workflow and has one owner.

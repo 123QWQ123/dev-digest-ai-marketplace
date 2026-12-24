@@ -37,3 +37,20 @@ jobs:
             [ -d "$plugin" ] || continue
             claude plugin validate "$plugin" --strict
           done
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and dates of the index
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm run build:index
+      - run: npm --prefix site ci
+      - run: npm --prefix site run build

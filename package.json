@@ -9,6 +9,8 @@
     "validate": "node scripts/validate.mjs",
     "test": "node --test scripts/test/*.test.mjs",
     "evals": "node scripts/evals.mjs",
+    "build:index": "node scripts/build-index.mjs",
+    "site": "npm run build:index && npm --prefix site ci && npm --prefix site run dev",
     "release": "node scripts/release.mjs",
     "channel:stable": "node scripts/stable-channel.mjs"
   },
