@@ -87,6 +87,14 @@ Start a new session and repeat the smoke check from the plugin's README. Rollbac
 the plugin created in a project stay there, and credentials must be revoked separately; see
 [SECURITY.md](SECURITY.md#unsafe-release).
 
-Rehearsed on 2026-12-24 with local copies of both channels: install 1.0.0, update to 1.1.0, roll back. After the rollback all
-plugins were at 1.0.0 although a newer `research-tools` tag existed, and an update did not move them. Not rehearsed yet: the
-same steps against GitHub.
+The stable plugins live in another cache folder. If the project allows reading `~/.claude/plugins/cache/dev-digest-ai-marketplace/**`,
+add the same rule for `dev-digest-ai-stable`.
+
+Rehearsed on 2026-12-24, first with local copies of both channels, then against GitHub in a project that used the plugins:
+
+| Step | Result |
+|---|---|
+| Update `sdd-engineering` 1.0.0 to 1.1.0 | A spec with an uncovered requirement gets a `Requirement coverage` table and is not ready |
+| Roll back with the commands above | All four plugins at 1.0.0; the same request gives a spec without that table |
+| Update on the stable channel | Nothing moves: "already at the latest version satisfying =1.0.0" |
+| Return to the latest channel | `sdd-engineering` 1.1.0, project settings identical to those before the rollback |

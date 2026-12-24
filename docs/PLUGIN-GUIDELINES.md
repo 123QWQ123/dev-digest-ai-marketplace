@@ -38,6 +38,7 @@ Verification, Support.
 ## Components
 
 - Agents list their `tools` explicitly. Reviewers and researchers get no tool that edits files.
+- `allowed-tools` of a skill grants tools without asking the user. Leave it out, or name exact commands: `Bash(npm test)`.
 - Refer to a component of another plugin as `plugin:component`, for example `research-tools:researcher`.
 - An installed plugin is copied to a cache, so it cannot read files outside its own directory. Use
   `${CLAUDE_PLUGIN_ROOT}` for files of the plugin and `${CLAUDE_SKILL_DIR}` for scripts of a skill. Both paths
@@ -53,5 +54,5 @@ format is not support: claim a client only after a smoke test in it.
 ## What the validator checks
 
 `npm run validate` covers registration, manifests, required files and headings, changelog entries, dependency
-ranges, component references, version bumps, common secret formats, home paths and Cyrillic text. It cannot judge
+ranges, component references, version bumps, unlimited `allowed-tools`, common secret formats, home paths and Cyrillic text. It cannot judge
 content, so a person still reads every changed prompt and script.
