@@ -88,6 +88,9 @@ export function validateRepo(root, { base } = {}) {
       if (fm.name !== c.name) fail(at, `frontmatter name "${fm.name}" must be "${c.name}"`);
       if (!fm.description) fail(at, 'frontmatter needs a description');
       if (c.kind === 'agent' && !fm.tools) fail(at, 'agent must list its tools explicitly');
+      // allowed-tools of a skill grants tools without asking; a bare name grants every command or file.
+      const open = String(fm['allowed-tools'] ?? '').match(/\b(Bash|Write|Edit)\b(?!\()/);
+      if (open) fail(at, `allowed-tools must not grant all of ${open[1]}`);
     }
     checkReferences(name, dir, deps);
   }

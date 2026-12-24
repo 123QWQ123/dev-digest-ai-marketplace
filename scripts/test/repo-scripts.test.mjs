@@ -94,6 +94,15 @@ test('references need an existing component and a declared dependency', () => {
   ]);
 });
 
+test('a skill may pre-approve exact commands, not a whole tool', () => {
+  const root = repo();
+  const skill = (tools) => write(root, 'plugins/lib/skills/s/SKILL.md', `---\nname: s\ndescription: d\nallowed-tools: ${tools}\n---\n`);
+  skill('Read, Bash(npm test)');
+  assert.deepEqual(validateRepo(root).errors, []);
+  skill('Read, Bash');
+  assert.deepEqual(validateRepo(root).errors, ['plugins/lib/skills/s/SKILL.md: allowed-tools must not grant all of Bash']);
+});
+
 test('a changed plugin needs a bump, and tool changes are reported', () => {
   const root = repo();
   commit(root);
