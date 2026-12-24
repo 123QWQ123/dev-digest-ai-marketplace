@@ -55,26 +55,37 @@ not prove that the new behaviour is active, so also run the check from the plugi
 | Latest | `dev-digest-ai-marketplace` | `main` | Current state of the catalog |
 | Stable | `dev-digest-ai-stable` | `stable` branch | Verified releases pinned to a commit SHA |
 
-To promote releases, generate the stable catalog from their tags and merge it into `stable`:
+The stable catalog also contains `stable-lock`, a plugin without components that requires the exact versions of the channel.
+Pinned entries alone are not enough: Claude Code resolves a dependency range such as `^1.0.0` to the highest matching tag of the
+repository and ignores the pin. While `stable-lock` is installed, its exact versions limit both installs and updates.
+
+To promote releases, generate the channel from their tags in a checkout of `stable`:
 
 ```bash
-npm run -s channel:stable -- <plugin>@<version> <dependency>@<version> > /tmp/stable.json
-git switch stable
-cp /tmp/stable.json .claude-plugin/marketplace.json
+git worktree add ../stable stable
+npm run channel:stable -- ../stable engineering-paved-path@<version> research-tools@<version> \
+  architecture-review@<version> sdd-engineering@<version>
 ```
+
+Review the diff, commit it and merge it into `stable`.
 
 ## Roll back
 
-Claude Code has no plugin rollback command. To go back, switch to the stable channel:
+Claude Code has no plugin rollback command. To go back, remove the plugin with its dependencies and install the stable channel:
 
 ```bash
-claude plugin uninstall <plugin>@dev-digest-ai-marketplace --scope project
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project --prune -y
 claude plugin marketplace add 123QWQ123/dev-digest-ai-marketplace#stable --scope project
-claude plugin install <plugin>@dev-digest-ai-stable --scope project
+claude plugin install stable-lock@dev-digest-ai-stable --scope project
 ```
+
+`--prune` matters: without it the dependencies of the latest channel stay enabled next to the stable ones. To return to the
+latest channel, uninstall `stable-lock` with `--prune` and install the plugin from `dev-digest-ai-marketplace` again.
 
 Start a new session and repeat the smoke check from the plugin's README. Rollback restores plugin files only. Files
 the plugin created in a project stay there, and credentials must be revoked separately; see
 [SECURITY.md](SECURITY.md#unsafe-release).
 
-The stable channel and this procedure have not been rehearsed yet. The rehearsal is part of the 1.1.0 release.
+Rehearsed on 2026-12-24 with local copies of both channels: install 1.0.0, update to 1.1.0, roll back. After the rollback all
+plugins were at 1.0.0 although a newer `research-tools` tag existed, and an update did not move them. Not rehearsed yet: the
+same steps against GitHub.

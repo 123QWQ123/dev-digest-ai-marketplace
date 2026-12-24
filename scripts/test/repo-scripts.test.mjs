@@ -6,7 +6,7 @@ import { afterEach, test } from 'node:test';
 import { git } from '../lib/repo.mjs';
 import { satisfies } from '../lib/semver.mjs';
 import { changelogSection, checkRelease } from '../release.mjs';
-import { stableManifest } from '../stable-channel.mjs';
+import { nextLockVersion, stableChannel } from '../stable-channel.mjs';
 import { validateRepo } from '../validate.mjs';
 
 const made = [];
@@ -135,7 +135,19 @@ test('stable channel pins the tagged commit, not the current one', () => {
   git(root, 'tag', '-am', 'r', 'app--v1.0.0');
   plugin(root, 'app', '1.1.0', [{ name: 'lib', version: '^1.0.0' }]);
   commit(root);
-  const m = stableManifest(root, ['lib@1.0.0', 'app@1.0.0'], 'https://example.com/r.git');
-  assert.deepEqual(m.plugins[1].source, { source: 'git-subdir', url: 'https://example.com/r.git', path: 'plugins/app', ref: 'app--v1.0.0', sha });
-  assert.throws(() => stableManifest(root, ['app@1.0.0'], 'u'), /needs lib@\^1\.0\.0/);
+  const files = stableChannel(root, ['lib@1.0.0', 'app@1.0.0'], 'https://example.com/r.git');
+  assert.deepEqual(files['.claude-plugin/marketplace.json'].plugins[1].source, { source: 'git-subdir', url: 'https://example.com/r.git', path: 'plugins/app', ref: 'app--v1.0.0', sha });
+  assert.throws(() => stableChannel(root, ['app@1.0.0'], 'u'), /needs lib@\^1\.0\.0/);
+});
+
+test('the stable lock requires exact versions and gets a new version when they change', () => {
+  const root = repo();
+  commit(root);
+  git(root, 'tag', '-am', 'r', 'lib--v1.0.0');
+  git(root, 'tag', '-am', 'r', 'app--v1.0.0');
+  const lock = stableChannel(root, ['lib@1.0.0', 'app@1.0.0'], 'u')['plugins/stable-lock/.claude-plugin/plugin.json'];
+  assert.deepEqual(lock.dependencies, [{ name: 'lib', version: '=1.0.0' }, { name: 'app', version: '=1.0.0' }]);
+  assert.equal(nextLockVersion(null, ['lib@1.0.0']), '1.0.0');
+  assert.equal(nextLockVersion(lock, ['app@1.0.0', 'lib@1.0.0']), '1.0.0');
+  assert.equal(nextLockVersion(lock, ['app@1.1.0', 'lib@1.0.0']), '1.1.0');
 });
