@@ -34,7 +34,8 @@ npm run release -- <plugin> --publish
 
 The script stops unless the tree is clean, `HEAD` is `origin/main`, the CI job `validate` is green, dependencies
 are tagged, and eval evidence exists. It then creates the tag with `claude plugin tag --push` and a GitHub release
-with the version, tag, commit SHA and eval results.
+with the version, tag, commit SHA and eval results. Finally it starts the `pages` workflow, so that
+the catalog shows the version as released.
 
 ## Update an installed plugin
 
