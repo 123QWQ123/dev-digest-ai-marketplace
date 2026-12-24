@@ -13,6 +13,8 @@ of that product.
 | [`research-tools`](plugins/research-tools/README.md) | Read-only `researcher` that answers with evidence |
 | [`engineering-paved-path`](plugins/engineering-paved-path/README.md) | 13 shared engineering skills |
 
+Browse them with search and documentation in the [catalog](https://123qwq123.github.io/dev-digest-ai-marketplace/).
+
 ## Install
 
 Inside Claude Code 2.1.110 or later:
@@ -40,7 +42,8 @@ graph TD
 |---|---|
 | `.claude-plugin/marketplace.json` | The catalog: plugin names and sources |
 | `plugins/<name>/` | One plugin per directory |
-| `scripts/` | Validator, evals, cost report, release and stable-channel scripts |
+| `scripts/` | Validator, evals, cost report, index of the site, release and stable-channel scripts |
+| `site/` | Catalog site, see [docs/SITE-SPEC.md](docs/SITE-SPEC.md) |
 | [docs/PLUGIN-GUIDELINES.md](docs/PLUGIN-GUIDELINES.md) | Plugin structure, manifest and dependency rules |
 | [docs/SECURITY.md](docs/SECURITY.md) | What must not be shipped, review, unsafe releases |
 | [docs/RELEASES.md](docs/RELEASES.md) | Versions, tags, updates, release channels, rollback |
